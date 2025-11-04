@@ -1,0 +1,72 @@
+* {margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif;}
+body {background:#f9f9f9; color:#333;}
+
+
+/* Navbar */
+    nav {
+      background-color: #0a3d62;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .logo svg {
+      width: 30px;
+      height: 30px;
+      margin-right: 10px;
+      fill: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+
+/* Hero */
+.hero {height:90vh; background:url('image/hero.jpg') center/cover no-repeat; display:flex; justify-content:center; align-items:center; text-align:center; color:#fff;}
+.hero-text h1 {font-size:48px;}
+.hero-text p {margin:15px 0;}
+.search-bar {margin-top:20px; display:flex; gap:10px;}
+.search-bar input {padding:10px; border:none; border-radius:5px;}
+.search-bar button {background:#ff6b6b; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;}
+
+/* Categories */
+.categories {display:flex; justify-content:center; gap:15px; margin:30px;}
+.cat {background:#fff; padding:15px 20px; border-radius:5px; box-shadow:0 4px 6px rgba(0,0,0,0.1); font-weight:bold; cursor:pointer;}
+
+/* Features */
+.features {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; padding:40px 5%;}
+.card {background:#fff; padding:20px; border-radius:8px; text-align:center; box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+.card i {font-size:30px; color:#ff6b6b; margin-bottom:10px;}
+
+
+
+/* Footer */
+footer {background:#0077b6; color:#fff; text-align:center; padding:15px; margin-top:20px;}
+
+/* Responsive */
+@media (max-width:768px){
+  .nav-links {display:none;}
+  .menu-toggle {display:block;}
+}

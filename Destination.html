@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FreedBird Tours — Destinations</title>
+  <style>
+
+/* Navbar */
+    nav {
+      background-color: #0a3d62;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .logo svg {
+      width: 30px;
+      height: 30px;
+      margin-right: 10px;
+      fill: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+    
+
+:root{--bg:#f7fbff;--card:#ffffff;--muted:#6b7280;--accent:#ff6b6b;--accent2:#4f46e5;--glass: rgba(255,255,255,0.6)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#0f172a;background:linear-gradient(180deg,var(--bg),#eef6ff);min-height:100vh;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 6px 18px rgba(79,70,229,0.18);}
+    h1{font-size:20px;margin:0}
+    .controls{display:flex;gap:12px;align-items:center}
+    .search{display:flex;align-items:center;background:var(--card);padding:8px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    .search input{border:0;outline:none;padding:8px 12px;background:transparent;width:220px}
+    .filter{background:transparent;border:0;padding:8px;border-radius:10px}
+    .toggle{background:var(--card);padding:8px;border-radius:10px;cursor:pointer}
+
+    
+
+    main{padding:16px 28px 80px}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center;margin-bottom:22px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.85),var(--glass));padding:22px;border-radius:18px;box-shadow:0 12px 32px rgba(15,23,42,0.06)}
+    .hero h2{margin:0 0 8px;font-size:28px}
+    .hero p{margin:0;color:var(--muted)}
+    .stats{display:flex;gap:12px;margin-top:14px}
+    .stat{background:rgba(255,255,255,0.9);padding:10px;border-radius:12px;min-width:100px;text-align:center}
+    .stat strong{display:block;font-size:18px}
+
+    /* grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:1000px){.hero{grid-template-columns:1fr} .grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:620px){.search input{width:120px}.grid{grid-template-columns:1fr} .hero-card{padding:16px}}
+
+    .card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,0.06);transform:translateY(0);transition:transform .28s cubic-bezier(.2,.9,.3,1),box-shadow .28s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 22px 60px rgba(2,6,23,0.12)}
+    .card .media{height:170px;background:#ddd;display:block;overflow:hidden}
+    .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s ease}
+    .card:hover img{transform:scale(1.06)}
+    .card .content{padding:14px}
+    .card .title{display:flex;justify-content:space-between;align-items:center}
+    .card h3{margin:0;font-size:16px}
+    .card p{margin:8px 0 0;color:var(--muted);font-size:14px}
+    .badges{display:flex;gap:8px;margin-top:10px}
+    .badge{padding:6px 8px;font-size:12px;border-radius:999px;background:linear-gradient(90deg,rgba(79,70,229,0.08),rgba(255,107,107,0.06));border:1px solid rgba(15,23,42,0.04)}
+    .actions{display:flex;gap:8px;margin-top:12px}
+    .btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,23,42,0.06)}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;visibility:hidden;opacity:0;transition:opacity .22s ease}
+    .modal.open{visibility:visible;opacity:1}
+    .modal .sheet{width:min(920px,96%);background:var(--card);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 340px}
+    .sheet .left{padding:18px}
+    .sheet .right{padding:18px;background:linear-gradient(180deg,#fafafa,#fff)}
+    .close{position:absolute;right:22px;top:22px;background:transparent;border:0;font-size:18px;cursor:pointer}
+
+    /* subtle float animation */\    
+    .card, .hero-card{animation:floatUp .6s both}
+    @keyframes floatUp{from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)}}
+
+   
+
+    /* tiny helper */
+    .muted{color:var(--muted);font-size:13px}
+    .pill{padding:6px 10px;border-radius:999px;background:rgba(15,23,42,0.04);font-size:13px}
+
+    
+/* Footer */
+footer {background:#0077b6; color:#fff; text-align:center; padding:15px; margin-top:20px;}
+
+    /* dark mode */
+    .dark{--bg:#071025;--card:#07172a;--muted:#9aa7bf;--accent:#ff8b8b;--accent2:#7c6cff;color:#e6eef9}
+
+  </style>
+</head>
+<body>
+
+    
+  <!-- Navbar -->
+ <nav>
+    <div class="logo">
+      <!-- Vector Bird Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M2 12l1.5-2 3.5 3 6-8 6 6 3-2v10h-20z"/>
+      </svg>
+      FreeBird
+    </div>
+    <div class="nav-links">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="brand">
+      <div class="logo">FB</div>
+      <div>
+        <h1>FreedBird Tours</h1>
+        <div class="muted">Discover curated destinations — local tips included</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 21l-4.35-4.35" stroke="#4b5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="q" placeholder="Search destination, e.g. Goa" aria-label="search destinations">
+      </div>
+      <select id="category" class="filter" aria-label="filter category">
+        <option value="all">All</option>
+        <option>Beach</option>
+        <option>Hill</option>
+        <option>City</option>
+        <option>Adventure</option>
+      </select>
+      <button id="theme" class="toggle" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-card">
+        <h2>Hand-picked destinations for every traveler</h2>
+        <p>Browse beautiful places with concise travel tips, best time to visit, ideal stay length and more. Click "View" on any card for detailed info and booking tips.</p>
+        <div class="stats">
+          <div class="stat"><strong>120+</strong><span class="muted">Destinations</span></div>
+          <div class="stat"><strong>5k+</strong><span class="muted">Happy travelers</span></div>
+          <div class="stat"><strong>30+</strong><span class="muted">Local guides</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin-top:0">Important — Travel Advisory</h3>
+        <p class="muted">Always check local travel advisories, health & visa requirements before booking. Carry ID and a printed copy of reservations.</p>
+        <div style="margin-top:14px">
+          <div class="pill">Flexible cancellation on selected packages</div>
+          <div style="height:8px"></div>
+          <div class="pill">Local guides available on request</div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="margin:0">Popular Destinations</h2>
+        <div class="muted">Click any card for details — try the search or filter above</div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <button class="close" id="close">✕</button>
+      <div class="left" id="modal-left"></div>
+      <div class="right" id="modal-right"></div>
+    </div>
+  </div>
+
+
+  <script>
+    /* Sample destinations dataset — replace or extend as needed */
+    const destinations = [
+      {id:1,title:'Goa — Sun & Sand',type:'Beach',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a0c45f5f5d9f2b5d6d9a1b9a2fba3a2',best:'Nov–Feb',stay:'3–5 days',desc:'Relax on golden beaches, enjoy seafood, nightlife and water sports. Ideal for honeymooners and groups.'},
+      {id:2,title:'Manali — Mountains',type:'Hill',img:'https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2a1b4b5b6c7d8e9f0a1b2c3d4e5f6a7b',best:'Oct–Mar',stay:'4–7 days',desc:'Snow-capped peaks, river Rafting at nearby Beas, trekking and cozy cafes in Old Manali.'},
+      {id:3,title:'Jaipur — Pink City',type:'City',img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ab0a5c8a7be1f2f3c4d5e6f7a8b9c0d1',best:'Oct–Mar',stay:'2–4 days',desc:'Cultural capital with palaces, forts and vibrant markets. Great for heritage trails and cuisine.'},
+      {id:4,title:'Rishikesh — Adventure Hub',type:'Adventure',img:'https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=11121314151617181920212223242526',best:'Sep–Nov',stay:'2–4 days',desc:'White-water rafting, camping on river banks, yoga and spiritual retreats. Family-friendly options.'},
+      {id:5,title:'Andaman — Island Escape',type:'Beach',img:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d',best:'Oct–May',stay:'4–6 days',desc:'Crystal clear waters, scuba diving, and secluded beaches — perfect for nature lovers.'},
+      {id:6,title:'Ladakh — High Desert',type:'Hill',img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/79/45/db/pangong-tso.jpg?w=1200&h=700&s=1',best:'Jun–Sep',stay:'5–8 days',desc:'Breathtaking high-altitude landscapes, Buddhist monasteries, and road trip on Leh-Manali highway.'}
+    ];
+
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    const category = document.getElementById('category');
+
+    function render(list){
+      grid.innerHTML = '';
+      if(!list.length) grid.innerHTML = '<div class="muted">No destinations found. Try another search.</div>';
+      list.forEach(d=>{
+        const card = document.createElement('article');
+        card.className='card';
+        card.innerHTML = `
+          <a class="media" href="#" data-id="${d.id}" aria-label="View ${d.title}">
+            <img loading="lazy" src="${d.img}" alt="${d.title}">
+          </a>
+          <div class="content">
+            <div class="title"><h3>${d.title}</h3><div class="pill">${d.type}</div></div>
+            <p>${d.desc}</p>
+            <div class="badges"><span class="badge">Best: ${d.best}</span><span class="badge">Stay: ${d.stay}</span></div>
+            <div class="actions"><button class="btn btn-primary" data-id="${d.id}">View</button><button class="btn btn-ghost" data-id="${d.id}">Add to wishlist</button></div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(dest){
+      const modal = document.getElementById('modal');
+      const left = document.getElementById('modal-left');
+      const right = document.getElementById('modal-right');
+      left.innerHTML = `<div style="height:100%;"><img src="${dest.img}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+      right.innerHTML = `<h2 style="margin-top:0">${dest.title}</h2><p class="muted">Type: ${dest.type}</p><p>${dest.desc}</p><ul><li><strong>Best time:</strong> ${dest.best}</li><li><strong>Suggested stay:</strong> ${dest.stay}</li><li><strong>Local tips:</strong> Carry sunscreen, local currency and ID. Book activities in advance.</li></ul><div style="margin-top:12px"><button class="btn btn-primary">Book now</button> <button class="btn btn-ghost" id="more-info">Ask local guide</button></div>`;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    document.addEventListener('click', (e)=>{
+      if(e.target.matches('.media, .btn-primary')){
+        e.preventDefault();
+        const id = Number(e.target.dataset.id);
+        const dest = destinations.find(d=>d.id===id);
+        if(dest) openModal(dest);
+      }
+      if(e.target.id==='close' || e.target.id==='modal'){
+        document.getElementById('modal').classList.remove('open');
+        document.getElementById('modal').setAttribute('aria-hidden','true');
+      }
+      if(e.target.id==='more-info'){
+        alert('A local guide will contact you shortly (demo)');
+      }
+    });
+
+    // close modal on background click
+    document.getElementById('modal').addEventListener('click',(ev)=>{ if(ev.target===ev.currentTarget){ document.getElementById('modal').classList.remove('open'); document.getElementById('modal').setAttribute('aria-hidden','true'); }});
+
+    // search & filter
+    function applyFilters(){
+      const term = q.value.trim().toLowerCase();
+      const cat = category.value.toLowerCase();
+      const filtered = destinations.filter(d=>{
+        const matchTerm = !term || d.title.toLowerCase().includes(term) || d.desc.toLowerCase().includes(term);
+        const matchCat = cat==='all' || d.type.toLowerCase()===cat;
+        return matchTerm && matchCat;
+      });
+      render(filtered);
+    }
+
+    q.addEventListener('input', debounce(applyFilters,220));
+    category.addEventListener('change', applyFilters);
+
+    // theme
+    const themeBtn = document.getElementById('theme');
+    themeBtn.addEventListener('click', ()=>{ document.documentElement.classList.toggle('dark'); themeBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙'; });
+
+    // simple wishlist demo
+    document.addEventListener('click',(e)=>{ if(e.target.matches('.btn-ghost')){ e.preventDefault(); e.target.textContent='Saved ✓'; e.target.disabled=true } });
+
+    // util: debounce
+    function debounce(fn,ms=100){let t;return (...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
+
+    // initial render
+    render(destinations);
+  </script>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 FreeBird| Designed with ❤️</p>
+  </footer>
+</body>
+</html>

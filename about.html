@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - FreeBird Tours & Travels</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: #0a3d62;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .logo svg {
+      width: 30px;
+      height: 30px;
+      margin-right: 10px;
+      fill: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* About Section */
+    .about-section {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .about-section h1 {
+      text-align: center;
+      color: #0a3d62;
+      margin-bottom: 1rem;
+    }
+
+    .about-section p {
+      margin-bottom: 1.2rem;
+    }
+
+    .highlight {
+      color: #0a3d62;
+      font-weight: bold;
+    }
+
+    .mission-vision {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      flex: 1 1 45%;
+      background-color: #ecf4fb;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      color: #0a3d62;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Team section */
+    .team {
+      margin-top: 2rem;
+    }
+
+    .team h2 {
+      text-align: center;
+      color: #0a3d62;
+      margin-bottom: 1rem;
+    }
+
+    .team-members {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .member {
+      background-color: #ecf4fb;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      flex: 1 1 200px;
+    }
+
+    .member img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 0.5rem;
+    }
+
+    .member h4 {
+      margin: 0.5rem 0 0.3rem;
+      color: #0a3d62;
+    }
+
+    .member p {
+      font-size: 0.9rem;
+    }
+
+    
+/* Footer */
+footer {background:#0077b6; color:#fff; text-align:center; padding:15px; margin-top:20px;}
+
+
+    @media (max-width: 768px) {
+      .mission-vision {
+        flex-direction: column;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <!-- Vector Bird Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M2 12l1.5-2 3.5 3 6-8 6 6 3-2v10h-20z"/>
+      </svg>
+      FreeBird
+    </div>
+    <div class="nav-links">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- About Us Content -->
+  <section class="about-section">
+    <h1>About FreeBird Tours & Travels</h1>
+    <p>Welcome to <span class="highlight">FreeBird Tours & Travels</span>, your trusted companion in discovering the world's most beautiful destinations. Established with a vision to make travel seamless, affordable, and unforgettable, FreeBird brings years of experience in planning, managing, and delivering exceptional travel experiences.</p>
+
+    <p>Whether you're seeking a quiet retreat in nature, a luxurious city escape, or a thrilling adventure, we offer a curated list of destinations that match your travel dreams.</p>
+
+    <div class="mission-vision">
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>To provide reliable and memorable travel experiences that create lifelong memories, while ensuring safety, comfort, and convenience for every traveler.</p>
+      </div>
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>To become the most loved and trusted travel brand globally by inspiring people to explore the world with joy and confidence.</p>
+      </div>
+    </div>
+
+    <div class="team">
+      <h2>Meet Our Team</h2>
+      <div class="team-members">
+        <div class="member">
+          <img src="./image/about.jpg" alt="Team Member">
+          <h4>Nisha Gholase</h4>
+          <p>Founder & CEO</p>
+        </div>
+        <div class="member">
+          <img src="./image/about1.jpg" alt="Team Member">
+          <h4>Vinit Patil </h4>
+          <p>Head of Operations</p>
+        </div>
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 FreeBird| Designed with ❤️</p>
+  </footer>
+</body>
+</html>
